@@ -519,6 +519,7 @@ function guessRepo(){
 }
 async function boot(){
   const mSel=$('fMonth');MONTHS.forEach((n,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=n;mSel.appendChild(o)});
+  if(SYSTEM_CLOSED){showClosed();return}
   if(!window.crypto||!crypto.subtle){lockMsg('Bu tarayıcı desteklenmiyor. Güncel Chrome, Safari ya da Edge ile açın.');return}
   let cfg=null;
   try{const r=await fetch('config.json?t='+Date.now(),{cache:'no-store'});if(r.ok)cfg=await r.json();else if(r.status!==404)throw new Error()}
