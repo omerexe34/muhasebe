@@ -554,6 +554,7 @@ async function enter(rawKey){
 $('loginForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const u=$('lu').value,p=$('lp').value,err=$('loginErr');err.hidden=true;
+  if(SYSTEM_CLOSED&&norm(u)==='sabri'){$('lp').value='';showClosed();return}
   if(!u.trim()||!p){err.textContent='Kullanıcı adı ve şifreyi girin.';err.hidden=false;return}
   const btn=$('loginBtn');btn.disabled=true;btn.textContent='Kontrol ediliyor…';
   try{
