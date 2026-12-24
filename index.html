@@ -49,6 +49,7 @@ html{height:100%;box-sizing:border-box}
 body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.4}
 button,input,select{font:inherit;color:inherit}
 .muted{color:var(--muted)}
+#closedTitle{outline:none}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 
@@ -201,6 +202,10 @@ body{margin:0}
 .linkbtn{background:none;border:0;padding:0;color:var(--focus);text-decoration:underline;cursor:pointer;justify-self:center;font-size:13px}
 .steps{margin:0;padding-left:20px;display:grid;gap:6px}
 .lock-card .lock-sub{margin-top:-8px;font-weight:600;color:var(--muted)}
+.closed-card{text-align:center;justify-items:center;padding:40px 24px}
+.closed-card h1{font-size:22px;line-height:1.35}
+.closed-card p{font-size:16px;line-height:1.5}
+.closed-card a{color:var(--focus);font-weight:600;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -236,6 +241,13 @@ body{margin:0}
       <p id="setupErr" class="form-err" hidden></p>
     </form>
     <button id="installLink" class="linkbtn" type="button" hidden>Telefonun ana ekranına ekle</button>
+  </div>
+</div>
+
+<div id="closed" class="lock" hidden>
+  <div class="lock-card closed-card">
+    <h1 id="closedTitle" tabindex="-1">Bu sistem Ömer Emin tarafından kapatılmıştır</h1>
+    <p>Yazılım sistemleri için <a href="tel:+905426773314">5426773314</a>’ten ulaşabilirsiniz 😀</p>
   </div>
 </div>
 
@@ -494,6 +506,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.unlocke
 window.addEventListener('beforeunload',e=>{if(S.pending.length||S.inflight.length){e.preventDefault();e.returnValue=''}});
 
 /* ---------- boot, login, setup ---------- */
+// true: doğru bilgilerle giriş yapılınca liste yerine kapatma ekranı gösterilir. Sistemi yeniden açmak için false yapın.
+const SYSTEM_CLOSED=true;
+function showClosed(){$('lock').hidden=true;$('app').hidden=true;$('closed').hidden=false;$('closedTitle').focus()}
 function lockMsg(t){$('lockMsg').textContent=t}
 function guessRepo(){
   const h=location.hostname,parts=location.pathname.split('/').filter(Boolean);
@@ -521,6 +536,7 @@ async function enter(rawKey){
   const pk=await aesKey(rawKey);
   const w=await unseal(pk,S.cfg.wrap);
   if(!w||w.ok!==OKMARK)throw new Error('bad');
+  if(SYSTEM_CLOSED){showClosed();return}
   S.token=w.token;S.key=await aesKey(b64d(w.dk));
   setSess({k:b64e(rawKey),salt:S.cfg.salt});
   unlock();
