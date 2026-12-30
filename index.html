@@ -509,7 +509,7 @@ window.addEventListener('beforeunload',e=>{if(S.pending.length||S.inflight.lengt
 
 /* ---------- boot, login, setup ---------- */
 // true: doğru bilgilerle giriş yapılınca liste yerine kapatma ekranı gösterilir. Sistemi yeniden açmak için false yapın.
-const SYSTEM_CLOSED=true;
+const SYSTEM_CLOSED=false;
 function showClosed(){$('lock').hidden=true;$('app').hidden=true;$('closed').hidden=false;$('closedTitle').focus()}
 function lockMsg(t){$('lockMsg').textContent=t}
 function guessRepo(){
